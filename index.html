@@ -1,0 +1,2254 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deutsch Lernen — Il tuo percorso A1.1 → B1.1</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a1628">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Deutsch Lernen">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
+
+:root {
+  --blue-900: #0a1628;
+  --blue-800: #0d2045;
+  --blue-700: #1a3a6e;
+  --blue-600: #1e4fa0;
+  --blue-500: #2563c4;
+  --blue-400: #4a80d4;
+  --blue-300: #7aa8e8;
+  --blue-100: #dceeff;
+  --blue-50:  #f0f6ff;
+  --white:    #ffffff;
+  --orange:   #f97316;
+  --orange-l: #fed7aa;
+  --orange-d: #c2530d;
+  --text:     #0a0a0a;
+  --text-2:   #3a3a3a;
+  --text-3:   #6b7280;
+  --border:   #d1dff5;
+  --shadow:   0 2px 16px rgba(10,22,40,0.08);
+  --shadow-lg:0 8px 40px rgba(10,22,40,0.14);
+  --radius:   12px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--blue-50);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+}
+
+/* ─── SIDEBAR ─── */
+.sidebar {
+  width: 260px;
+  min-height: 100vh;
+  background: var(--blue-900);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  left: 0; top: 0; bottom: 0;
+  z-index: 100;
+  overflow-y: auto;
+}
+
+.sidebar-logo {
+  padding: 28px 24px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.sidebar-logo .app-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: -0.4px;
+}
+.sidebar-logo .app-sub {
+  font-size: 11px;
+  color: var(--blue-300);
+  font-weight: 400;
+  margin-top: 2px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.level-selector {
+  margin: 16px 16px 8px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.level-selector label {
+  font-size: 10px;
+  color: var(--blue-300);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  display: block;
+  margin-bottom: 6px;
+}
+.level-selector select {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  width: 100%;
+  cursor: pointer;
+}
+.level-selector select option { background: var(--blue-800); }
+
+.nav-section {
+  padding: 8px 0;
+}
+.nav-label {
+  font-size: 10px;
+  color: var(--blue-400);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 8px 24px 4px;
+  font-weight: 500;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 24px;
+  cursor: pointer;
+  color: rgba(255,255,255,0.65);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: all 0.15s;
+  border-left: 3px solid transparent;
+}
+.nav-item:hover { color: var(--white); background: rgba(255,255,255,0.05); }
+.nav-item.active {
+  color: var(--white);
+  background: rgba(249,115,22,0.12);
+  border-left-color: var(--orange);
+}
+.nav-item .icon { font-size: 16px; width: 20px; text-align: center; }
+.nav-item .badge {
+  margin-left: auto;
+  background: var(--orange);
+  color: var(--white);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 20px;
+}
+
+.sidebar-progress {
+  margin-top: auto;
+  padding: 16px;
+  border-top: 1px solid rgba(255,255,255,0.07);
+}
+.progress-label { font-size: 11px; color: var(--blue-300); margin-bottom: 6px; }
+.progress-bar { background: rgba(255,255,255,0.1); border-radius: 4px; height: 6px; }
+.progress-fill { background: var(--orange); height: 6px; border-radius: 4px; width: 34%; transition: width 0.4s; }
+.progress-pct { font-size: 11px; color: var(--white); font-weight: 600; margin-top: 4px; }
+
+/* ─── MAIN ─── */
+.main {
+  margin-left: 260px;
+  flex: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 0 36px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky; top: 0;
+  z-index: 50;
+}
+.topbar h1 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+}
+.topbar-stats {
+  display: flex;
+  gap: 20px;
+}
+.stat-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--text-2);
+  background: var(--blue-50);
+  border: 1px solid var(--border);
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+.stat-pill span { font-weight: 700; color: var(--blue-600); }
+
+.content {
+  padding: 32px 36px;
+  flex: 1;
+}
+
+/* ─── PANELS ─── */
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* ─── DASHBOARD ─── */
+.dash-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.card-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  margin-bottom: 8px;
+}
+.card-value {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--blue-700);
+  line-height: 1;
+}
+.card-sub { font-size: 12px; color: var(--text-3); margin-top: 4px; }
+.card.orange .card-value { color: var(--orange); }
+.card.green .card-value { color: #16a34a; }
+
+.activity-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.activity-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+}
+.activity-card h3 {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.micro-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--blue-50);
+  font-size: 13px;
+}
+.micro-row:last-child { border-bottom: none; }
+.micro-row .label { color: var(--text-2); }
+.micro-row .done { color: #16a34a; font-weight: 600; font-size: 12px; }
+.micro-row .todo { color: var(--orange); font-weight: 600; font-size: 12px; }
+.micro-row .skip { color: var(--text-3); font-size: 12px; }
+
+.level-map {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 16px;
+}
+.level-map h3 { font-size: 14px; font-weight: 700; margin-bottom: 16px; }
+.levels-row {
+  display: flex;
+  gap: 0;
+  align-items: center;
+}
+.level-step {
+  flex: 1;
+  text-align: center;
+  cursor: pointer;
+}
+.level-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--blue-100);
+  border: 2px solid var(--border);
+  margin: 0 auto 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-3);
+  transition: all 0.2s;
+}
+.level-step.done .level-dot { background: var(--blue-600); border-color: var(--blue-600); color: var(--white); }
+.level-step.current .level-dot { background: var(--orange); border-color: var(--orange); color: var(--white); box-shadow: 0 0 0 4px var(--orange-l); }
+.level-step.locked .level-dot { background: var(--blue-50); border-color: var(--border); color: #ccc; }
+.level-name { font-size: 10px; color: var(--text-3); font-weight: 600; }
+.level-line { flex: 0 0 24px; height: 2px; background: var(--border); margin-bottom: 22px; }
+.level-line.done { background: var(--blue-600); }
+
+/* ─── FLASH CARDS ─── */
+.fc-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.fc-controls select, .fc-controls input {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--white);
+}
+.btn {
+  padding: 8px 18px;
+  border-radius: 8px;
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-primary { background: var(--blue-600); color: var(--white); }
+.btn-primary:hover { background: var(--blue-700); }
+.btn-orange { background: var(--orange); color: var(--white); }
+.btn-orange:hover { background: var(--orange-d); }
+.btn-ghost { background: var(--white); color: var(--text-2); border: 1px solid var(--border); }
+.btn-ghost:hover { background: var(--blue-50); }
+.btn-green { background: #16a34a; color: var(--white); }
+.btn-red { background: #dc2626; color: var(--white); }
+
+.fc-arena {
+  max-width: 560px;
+  margin: 0 auto;
+}
+.fc-progress-bar {
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  margin-bottom: 20px;
+}
+.fc-progress-fill {
+  height: 4px;
+  background: var(--orange);
+  border-radius: 2px;
+  transition: width 0.3s;
+}
+.fc-counter {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-3);
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+
+.flashcard {
+  perspective: 1000px;
+  height: 260px;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s cubic-bezier(.4,0,.2,1);
+  transform-style: preserve-3d;
+}
+.flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+.flashcard-front, .flashcard-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  border: 2px solid var(--border);
+}
+.flashcard-front {
+  background: var(--white);
+  box-shadow: var(--shadow-lg);
+}
+.flashcard-back {
+  background: var(--blue-800);
+  transform: rotateY(180deg);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--blue-700);
+}
+.fc-hint { font-size: 11px; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 12px; }
+.fc-word {
+  font-size: 38px;
+  font-weight: 700;
+  color: var(--blue-800);
+  text-align: center;
+  line-height: 1.1;
+}
+.flashcard-back .fc-word { color: var(--white); }
+.fc-article {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--orange);
+  margin-top: 6px;
+}
+.fc-example {
+  font-size: 13px;
+  color: rgba(255,255,255,0.65);
+  margin-top: 10px;
+  font-style: italic;
+  text-align: center;
+}
+.fc-tap-hint {
+  position: absolute;
+  bottom: 16px;
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+.fc-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 4px;
+}
+.fc-actions .btn { padding: 12px 32px; font-size: 14px; }
+
+.fc-input-box {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.fc-input-box input {
+  flex: 1;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+  outline: none;
+  transition: border 0.15s;
+}
+.fc-input-box input:focus { border-color: var(--blue-500); }
+.fc-input-box input.correct { border-color: #16a34a; background: #f0fdf4; }
+.fc-input-box input.wrong { border-color: #dc2626; background: #fef2f2; }
+
+/* ─── VOCABOLARIO TABLE ─── */
+.vocab-filter {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.vocab-filter input {
+  flex: 1;
+  min-width: 200px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+}
+.vocab-filter select {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  background: var(--white);
+}
+.vocab-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  font-size: 13.5px;
+}
+.vocab-table thead {
+  background: var(--blue-900);
+  color: var(--white);
+}
+.vocab-table th {
+  padding: 11px 16px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+}
+.vocab-table td {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--blue-50);
+  vertical-align: middle;
+}
+.vocab-table tr:last-child td { border-bottom: none; }
+.vocab-table tr:hover td { background: var(--blue-50); }
+.der { color: #2563c4; font-weight: 600; font-size: 11px; }
+.die { color: #dc2626; font-weight: 600; font-size: 11px; }
+.das { color: #16a34a; font-weight: 600; font-size: 11px; }
+.level-tag {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--blue-100);
+  color: var(--blue-700);
+}
+
+/* ─── GRAMMATICA / CASI ─── */
+.gram-nav {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.gram-tab {
+  padding: 7px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--text-2);
+  transition: all 0.15s;
+}
+.gram-tab.active {
+  background: var(--blue-900);
+  color: var(--white);
+  border-color: var(--blue-900);
+}
+.gram-section { display: none; }
+.gram-section.active { display: block; }
+
+.theory-block {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.theory-block h2 {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--blue-800);
+}
+.theory-block h3 {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 18px 0 8px;
+  color: var(--blue-700);
+}
+.theory-block p {
+  font-size: 13.5px;
+  color: var(--text-2);
+  line-height: 1.65;
+  margin-bottom: 10px;
+}
+.theory-block .rule-box {
+  background: var(--blue-50);
+  border-left: 3px solid var(--orange);
+  padding: 10px 16px;
+  border-radius: 0 8px 8px 0;
+  font-size: 13px;
+  color: var(--text);
+  margin: 10px 0;
+}
+.theory-block code {
+  font-family: 'DM Mono', monospace;
+  background: var(--blue-100);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 13px;
+  color: var(--blue-800);
+}
+
+/* TABELLE CASI */
+.case-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin: 12px 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.case-table thead { background: var(--blue-800); color: var(--white); }
+.case-table th { padding: 9px 14px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; }
+.case-table td { padding: 9px 14px; border-bottom: 1px solid var(--border); }
+.case-table tr:last-child td { border-bottom: none; }
+.case-table .hl { font-weight: 700; color: var(--orange); }
+.case-table .hl-b { font-weight: 700; color: var(--blue-600); }
+.case-table tr:nth-child(even) td { background: var(--blue-50); }
+.case-name { font-weight: 700; color: var(--blue-800); }
+
+/* ─── VERBI ─── */
+.verb-search {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.verb-search input {
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13.5px;
+}
+.verb-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 26px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.verb-card h3 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--blue-800);
+  margin-bottom: 4px;
+}
+.verb-card .verb-meaning {
+  font-size: 13px;
+  color: var(--text-3);
+  margin-bottom: 16px;
+}
+.verb-card .verb-type {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+.verb-card .verb-type.reg { background: #dcfce7; color: #15803d; }
+.verb-card .verb-type.irr { background: var(--orange-l); color: var(--orange-d); }
+.verb-card .verb-type.modal { background: var(--blue-100); color: var(--blue-700); }
+
+.conj-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.conj-tense {
+  background: var(--blue-50);
+  border-radius: 8px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+}
+.conj-tense h4 {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--blue-600);
+  margin-bottom: 10px;
+}
+.conj-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 3px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+.conj-row:last-child { border-bottom: none; }
+.conj-row .pron { color: var(--text-3); font-weight: 500; min-width: 60px; }
+.conj-row .form { font-weight: 600; color: var(--blue-800); font-family: 'DM Mono', monospace; font-size: 13px; }
+
+/* ─── TEMPI VERBALI ─── */
+.tense-list { list-style: none; }
+.tense-item {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+.tense-header {
+  padding: 16px 22px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+.tense-header:hover { background: var(--blue-50); }
+.tense-header h3 { font-size: 15px; font-weight: 700; color: var(--blue-800); }
+.tense-header .tense-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--blue-100);
+  color: var(--blue-700);
+  text-transform: uppercase;
+}
+.tense-header .chevron { font-size: 14px; color: var(--text-3); transition: transform 0.2s; }
+.tense-item.open .tense-header .chevron { transform: rotate(180deg); }
+.tense-body {
+  display: none;
+  padding: 0 22px 20px;
+  border-top: 1px solid var(--border);
+}
+.tense-item.open .tense-body { display: block; }
+.tense-body p { font-size: 13.5px; color: var(--text-2); line-height: 1.65; margin: 12px 0 8px; }
+
+/* ─── TRACCIAMENTO ─── */
+.track-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.track-section {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+}
+.track-section h3 {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border);
+}
+.track-section h3.gram { border-bottom-color: var(--blue-600); color: var(--blue-700); }
+.track-section h3.list { border-bottom-color: var(--orange); color: var(--orange-d); }
+.track-section h3.voc { border-bottom-color: #16a34a; color: #15803d; }
+.track-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--blue-50);
+  font-size: 13px;
+}
+.track-item:last-child { border-bottom: none; }
+.track-check {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 2px solid var(--border);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  flex-shrink: 0;
+  transition: all 0.15s;
+  background: var(--white);
+}
+.track-check.checked { background: var(--blue-600); border-color: var(--blue-600); color: var(--white); }
+.track-item-label { flex: 1; color: var(--text-2); }
+.track-item.done .track-item-label { text-decoration: line-through; color: var(--text-3); }
+
+/* ─── ASCOLTO ─── */
+.listen-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 26px;
+  margin-bottom: 14px;
+}
+.listen-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; color: var(--blue-800); }
+.listen-card p { font-size: 13px; color: var(--text-3); margin-bottom: 14px; }
+.listen-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--blue-50);
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+.play-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--blue-600);
+  color: var(--white);
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.audio-bar {
+  flex: 1;
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+}
+.audio-fill { height: 4px; background: var(--blue-500); border-radius: 2px; width: 0%; }
+.audio-time { font-size: 11px; color: var(--text-3); font-family: 'DM Mono', monospace; }
+.diff-tag {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+.diff-tag.A1 { background: #dcfce7; color: #15803d; }
+.diff-tag.A2 { background: #fef9c3; color: #a16207; }
+.diff-tag.B1 { background: var(--orange-l); color: var(--orange-d); }
+
+/* ─── MODAL PAROLE PERSONALI ─── */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10,22,40,0.55);
+  z-index: 500;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(2px);
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 28px 30px;
+  width: 540px;
+  max-width: 95vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  animation: modalIn 0.2s cubic-bezier(.4,0,.2,1);
+}
+@keyframes modalIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+.modal h2 { font-size: 17px; font-weight: 700; margin-bottom: 20px; color: var(--blue-900); }
+.modal-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.modal-form .full { grid-column: 1 / -1; }
+.form-group label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 5px;
+}
+.form-group input, .form-group select {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13.5px;
+  color: var(--text);
+  background: var(--white);
+  transition: border 0.15s;
+}
+.form-group input:focus, .form-group select:focus {
+  outline: none;
+  border-color: var(--blue-500);
+}
+.modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+
+.custom-list {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.custom-list-empty {
+  padding: 24px;
+  text-align: center;
+  color: var(--text-3);
+  font-size: 13px;
+}
+.custom-word-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--blue-50);
+  font-size: 13px;
+}
+.custom-word-row:last-child { border-bottom: none; }
+.custom-word-row:hover { background: var(--blue-50); }
+.cwr-de { font-weight: 700; color: var(--blue-800); min-width: 110px; }
+.cwr-it { color: var(--text-2); flex: 1; }
+.cwr-art { font-size: 11px; font-weight: 600; color: var(--text-3); min-width: 30px; }
+.cwr-lvl { font-size: 10px; background: var(--blue-100); color: var(--blue-700); padding: 2px 6px; border-radius: 4px; font-weight: 700; }
+.cwr-del {
+  width: 26px; height: 26px;
+  border: 1px solid #fca5a5;
+  background: #fef2f2;
+  color: #dc2626;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+.cwr-del:hover { background: #dc2626; color: var(--white); }
+
+.fc-custom-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--orange-l);
+  color: var(--orange-d);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-left: 8px;
+}
+
+/* ─── TOAST ─── */
+.toast {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  background: var(--blue-900);
+  color: var(--white);
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transform: translateY(60px);
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(.4,0,.2,1);
+}
+.toast.show { transform: none; opacity: 1; }
+
+/* responsive */
+@media (max-width: 900px) {
+  .sidebar { width: 220px; }
+  .main { margin-left: 220px; }
+  .track-grid, .dash-grid { grid-template-columns: 1fr; }
+  .conj-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="app-name">Deutsch Lernen</div>
+    <div class="app-sub">Il tuo percorso A1 → B1</div>
+  </div>
+
+  <div class="level-selector">
+    <label>Livello attuale</label>
+    <select id="levelSel">
+      <option>A1.1 — Assoluto principiante</option>
+      <option selected>A1.2 — Basi consolidate</option>
+      <option>A2.1 — Elementare</option>
+      <option>A2.2 — Pre-intermedio</option>
+      <option>B1.1 — Intermedio</option>
+    </select>
+  </div>
+
+  <nav class="nav-section">
+    <div class="nav-label">Esercizi</div>
+    <div class="nav-item active" data-panel="dashboard"><span class="icon">🏠</span> Dashboard</div>
+    <div class="nav-item" data-panel="flashcards"><span class="icon">🃏</span> Flash Card <span class="badge">24</span></div>
+    <div class="nav-item" data-panel="vocabolario"><span class="icon">📖</span> Vocabolario</div>
+    <div class="nav-item" data-panel="ascolto"><span class="icon">🎧</span> Ascolto</div>
+  </nav>
+
+  <nav class="nav-section">
+    <div class="nav-label">Grammatica</div>
+    <div class="nav-item" data-panel="casi"><span class="icon">📋</span> I Casi</div>
+    <div class="nav-item" data-panel="verbi"><span class="icon">⚡</span> Verbi & Coniugazioni</div>
+    <div class="nav-item" data-panel="tempi"><span class="icon">🕐</span> Tempi Verbali</div>
+    <div class="nav-item" data-panel="grammatica"><span class="icon">📚</span> Grammatica</div>
+  </nav>
+
+  <nav class="nav-section">
+    <div class="nav-label">Progressi</div>
+    <div class="nav-item" data-panel="tracciamento"><span class="icon">✅</span> Tracciamento</div>
+  </nav>
+
+  <div class="sidebar-progress">
+    <div class="progress-label">Completamento A1.2</div>
+    <div class="progress-bar"><div class="progress-fill" id="sidebarProg"></div></div>
+    <div class="progress-pct">34%</div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="topbar">
+    <h1 id="pageTitle">Dashboard</h1>
+    <div class="topbar-stats">
+      <div class="stat-pill">🔥 Serie <span id="streakNum">7</span> giorni</div>
+      <div class="stat-pill">⭐ <span id="xpNum">1240</span> XP</div>
+      <div class="stat-pill">📝 <span id="cardNum">342</span> parole</div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ══════════════ DASHBOARD ══════════════ -->
+    <div class="panel active" id="panel-dashboard">
+      <div class="level-map">
+        <h3>Il tuo percorso</h3>
+        <div class="levels-row">
+          <div class="level-step done"><div class="level-dot">✓</div><div class="level-name">A1.1</div></div>
+          <div class="level-line done"></div>
+          <div class="level-step current"><div class="level-dot">★</div><div class="level-name">A1.2</div></div>
+          <div class="level-line"></div>
+          <div class="level-step locked"><div class="level-dot">A2.1</div><div class="level-name">A2.1</div></div>
+          <div class="level-line"></div>
+          <div class="level-step locked"><div class="level-dot">A2.2</div><div class="level-name">A2.2</div></div>
+          <div class="level-line"></div>
+          <div class="level-step locked"><div class="level-dot">B1.1</div><div class="level-name">B1.1</div></div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="card">
+          <div class="card-title">Flash Card oggi</div>
+          <div class="card-value">24</div>
+          <div class="card-sub">8 nuove · 16 ripasso</div>
+        </div>
+        <div class="card orange">
+          <div class="card-title">Vocaboli appresi</div>
+          <div class="card-value">342</div>
+          <div class="card-sub">+12 questa settimana</div>
+        </div>
+        <div class="card green">
+          <div class="card-title">Grammatica</div>
+          <div class="card-value">68%</div>
+          <div class="card-sub">17/25 argomenti</div>
+        </div>
+      </div>
+
+      <div class="activity-grid">
+        <div class="activity-card">
+          <h3>🗂️ Attività di oggi</h3>
+          <div class="micro-row"><span class="label">Flash Card — Nomi A1.2</span><span class="done">✓ Fatto</span></div>
+          <div class="micro-row"><span class="label">Grammatica — Dativo</span><span class="todo">Inizia</span></div>
+          <div class="micro-row"><span class="label">Ascolto — Dialogo al bar</span><span class="todo">Inizia</span></div>
+          <div class="micro-row"><span class="label">Verbi irregolari × 10</span><span class="skip">Salta</span></div>
+          <div class="micro-row"><span class="label">Ripasso aggettivi</span><span class="todo">Inizia</span></div>
+        </div>
+        <div class="activity-card">
+          <h3>📊 Settimana corrente</h3>
+          <div class="micro-row"><span class="label">Lunedì</span><span class="done">✓ 35 min</span></div>
+          <div class="micro-row"><span class="label">Martedì</span><span class="done">✓ 22 min</span></div>
+          <div class="micro-row"><span class="label">Mercoledì</span><span class="done">✓ 48 min</span></div>
+          <div class="micro-row"><span class="label">Giovedì</span><span class="done">✓ 15 min</span></div>
+          <div class="micro-row"><span class="label">Venerdì</span><span class="todo">Oggi</span></div>
+          <div class="micro-row"><span class="label">Sabato</span><span class="skip">—</span></div>
+          <div class="micro-row"><span class="label">Domenica</span><span class="skip">—</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ FLASH CARD ══════════════ -->
+    <div class="panel" id="panel-flashcards">
+      <div class="fc-controls">
+        <select id="fcDeck">
+          <option value="all">Tutte le parole (app)</option>
+          <option value="custom">⭐ Le mie parole</option>
+          <option value="mix">App + Le mie parole</option>
+          <option>Nomi — A1.1 (104 parole)</option>
+          <option selected>Nomi — A1.2 (88 parole)</option>
+          <option>Verbi comuni — A1 (60 parole)</option>
+          <option>Aggettivi — A1 (72 parole)</option>
+          <option>Numeri & Tempo (45 parole)</option>
+          <option>Cibo & Bevande (58 parole)</option>
+          <option>Famiglia & Persone (42 parole)</option>
+          <option>Luoghi & Città (55 parole)</option>
+        </select>
+        <select id="fcMode">
+          <option value="de">DE → IT (mostra tedesco)</option>
+          <option value="it">IT → DE (mostra italiano)</option>
+          <option value="type">Digita la risposta</option>
+        </select>
+        <button class="btn btn-primary" onclick="startFC()">▶ Inizia</button>
+        <button class="btn btn-ghost" onclick="shuffleFC()">🔀 Mescola</button>
+        <button class="btn btn-orange" onclick="openCustomModal()" id="btnMieParole">✏️ Le mie parole <span class="fc-custom-badge" id="customCountBadge">0</span></button>
+      </div>
+
+      <div class="fc-arena" id="fcArena">
+        <div class="fc-progress-bar"><div class="fc-progress-fill" id="fcFill" style="width:0%"></div></div>
+        <div class="fc-counter" id="fcCounter">Carta 1 di 24</div>
+
+        <!-- Input mode (nascosto di default) -->
+        <div class="fc-input-box" id="fcInputBox" style="display:none">
+          <input type="text" id="fcInput" placeholder="Scrivi la traduzione..." onkeydown="if(event.key==='Enter')checkInput()">
+          <button class="btn btn-primary" onclick="checkInput()">Controlla</button>
+        </div>
+
+        <div class="flashcard" id="mainCard" onclick="flipCard()">
+          <div class="flashcard-inner">
+            <div class="flashcard-front">
+              <div class="fc-hint" id="fcFront_hint">Tedesco</div>
+              <div class="fc-word" id="fcFront_word">das Haus</div>
+              <div class="fc-tap-hint" id="tapHint">Clicca per vedere la traduzione</div>
+            </div>
+            <div class="flashcard-back">
+              <div class="fc-hint" style="color:rgba(255,255,255,0.5)">Italiano</div>
+              <div class="fc-word" id="fcBack_word">la casa</div>
+              <div class="fc-article" id="fcBack_article">das → neutro</div>
+              <div class="fc-example" id="fcBack_example">Das Haus ist groß. — La casa è grande.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc-actions" id="fcActionsFlip">
+          <button class="btn btn-red" onclick="markCard(false)">✗ Non sapevo</button>
+          <button class="btn btn-ghost" onclick="flipCard()">↩ Gira</button>
+          <button class="btn btn-green" onclick="markCard(true)">✓ Sapevo</button>
+        </div>
+        <div class="fc-actions" id="fcActionsInput" style="display:none">
+          <button class="btn btn-ghost" onclick="skipCard()">Salta →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ VOCABOLARIO ══════════════ -->
+    <div class="panel" id="panel-vocabolario">
+      <div class="vocab-filter">
+        <input type="text" id="vocSearch" placeholder="Cerca parola..." oninput="filterVocab()">
+        <select id="vocLevel" onchange="filterVocab()">
+          <option value="">Tutti i livelli</option>
+          <option value="A1.1">A1.1</option>
+          <option value="A1.2">A1.2</option>
+          <option value="A2.1">A2.1</option>
+          <option value="A2.2">A2.2</option>
+          <option value="B1.1">B1.1</option>
+        </select>
+        <select id="vocCat" onchange="filterVocab()">
+          <option value="">Tutte le categorie</option>
+          <option>Nomi</option>
+          <option>Verbi</option>
+          <option>Aggettivi</option>
+          <option>Avverbi</option>
+          <option>Preposizioni</option>
+          <option>Espressioni</option>
+        </select>
+        <span id="vocCount" style="font-size:12px;color:var(--text-3);margin-left:4px;"></span>
+      </div>
+      <table class="vocab-table" id="vocabTable">
+        <thead>
+          <tr>
+            <th>Articolo</th>
+            <th>Tedesco</th>
+            <th>Italiano</th>
+            <th>Categoria</th>
+            <th>Livello</th>
+            <th>Esempio</th>
+          </tr>
+        </thead>
+        <tbody id="vocabBody"></tbody>
+      </table>
+    </div>
+
+    <!-- ══════════════ ASCOLTO ══════════════ -->
+    <div class="panel" id="panel-ascolto">
+      <p style="font-size:13px;color:var(--text-3);margin-bottom:20px;">Esercizi di comprensione orale. Ascolta e completa le attività associate.</p>
+
+      <div class="listen-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;">
+          <h3>Sich vorstellen — Presentarsi</h3>
+          <span class="diff-tag A1">A1.1</span>
+        </div>
+        <p>Dialogo: Lena e Marco si incontrano per la prima volta. Ascolta e rispondi alle domande.</p>
+        <div class="listen-controls">
+          <button class="play-btn">▶</button>
+          <div class="audio-bar"><div class="audio-fill"></div></div>
+          <span class="audio-time">0:00 / 1:24</span>
+        </div>
+        <div style="margin-top:14px;display:flex;gap:10px;">
+          <button class="btn btn-ghost" style="font-size:12px;">📝 Domande</button>
+          <button class="btn btn-ghost" style="font-size:12px;">📄 Trascrizione</button>
+        </div>
+      </div>
+
+      <div class="listen-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;">
+          <h3>Im Café — Al bar</h3>
+          <span class="diff-tag A1">A1.2</span>
+        </div>
+        <p>Conversazione al bar: ordinare bevande e dolci. Vocabolario essenziale.</p>
+        <div class="listen-controls">
+          <button class="play-btn">▶</button>
+          <div class="audio-bar"><div class="audio-fill"></div></div>
+          <span class="audio-time">0:00 / 2:10</span>
+        </div>
+        <div style="margin-top:14px;display:flex;gap:10px;">
+          <button class="btn btn-ghost" style="font-size:12px;">📝 Domande</button>
+          <button class="btn btn-ghost" style="font-size:12px;">📄 Trascrizione</button>
+        </div>
+      </div>
+
+      <div class="listen-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;">
+          <h3>Der Weg — Chiedere indicazioni</h3>
+          <span class="diff-tag A2">A2.1</span>
+        </div>
+        <p>Come orientarsi in città. Preposizioni di luogo e direzione.</p>
+        <div class="listen-controls">
+          <button class="play-btn">▶</button>
+          <div class="audio-bar"><div class="audio-fill"></div></div>
+          <span class="audio-time">0:00 / 1:58</span>
+        </div>
+        <div style="margin-top:14px;display:flex;gap:10px;">
+          <button class="btn btn-ghost" style="font-size:12px;">📝 Domande</button>
+          <button class="btn btn-ghost" style="font-size:12px;">📄 Trascrizione</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ I CASI ══════════════ -->
+    <div class="panel" id="panel-casi">
+      <div class="gram-nav">
+        <button class="gram-tab active" onclick="showGramSec('nominativo',this)">Nominativo</button>
+        <button class="gram-tab" onclick="showGramSec('accusativo',this)">Accusativo</button>
+        <button class="gram-tab" onclick="showGramSec('dativo',this)">Dativo</button>
+        <button class="gram-tab" onclick="showGramSec('genitivo',this)">Genitivo</button>
+        <button class="gram-tab" onclick="showGramSec('preposizioni',this)">Preposizioni per caso</button>
+      </div>
+
+      <!-- NOMINATIVO -->
+      <div class="gram-section active" id="gs-nominativo">
+        <div class="theory-block">
+          <h2>Nominativo (der 1. Fall)</h2>
+          <p>Il nominativo è il caso del <strong>soggetto</strong>: la persona o cosa che compie l'azione. Risponde alla domanda <code>Wer? Was?</code> (Chi? Cosa?)</p>
+          <div class="rule-box">📌 <strong>Regola:</strong> Il soggetto della frase è sempre al nominativo.</div>
+          <p>Esempio: <code>Der Mann kauft ein Buch.</code> — L'uomo compra un libro. (<em>Der Mann</em> = soggetto)</p>
+
+          <h3>Articoli determinativi al nominativo</h3>
+          <table class="case-table">
+            <thead><tr><th>Genere</th><th>Art. determinativo</th><th>Art. indeterminativo</th><th>Negazione (kein)</th></tr></thead>
+            <tbody>
+              <tr><td class="case-name">Maschile (der)</td><td class="hl">der</td><td>ein</td><td>kein</td></tr>
+              <tr><td class="case-name">Femminile (die)</td><td class="hl" style="color:var(--blue-600)">die</td><td>eine</td><td>keine</td></tr>
+              <tr><td class="case-name">Neutro (das)</td><td class="hl" style="color:#16a34a">das</td><td>ein</td><td>kein</td></tr>
+              <tr><td class="case-name">Plurale</td><td>die</td><td>—</td><td>keine</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Pronomi personali al nominativo</h3>
+          <table class="case-table">
+            <thead><tr><th>Persona</th><th>Pronome</th><th>Traduzione</th></tr></thead>
+            <tbody>
+              <tr><td>1ª sing.</td><td class="hl">ich</td><td>io</td></tr>
+              <tr><td>2ª sing.</td><td class="hl">du</td><td>tu</td></tr>
+              <tr><td>3ª sing. (m)</td><td class="hl">er</td><td>lui</td></tr>
+              <tr><td>3ª sing. (f)</td><td class="hl">sie</td><td>lei</td></tr>
+              <tr><td>3ª sing. (n)</td><td class="hl">es</td><td>esso/essa</td></tr>
+              <tr><td>1ª plur.</td><td class="hl">wir</td><td>noi</td></tr>
+              <tr><td>2ª plur.</td><td class="hl">ihr</td><td>voi</td></tr>
+              <tr><td>3ª plur. / formale</td><td class="hl">sie / Sie</td><td>loro / Lei</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ACCUSATIVO -->
+      <div class="gram-section" id="gs-accusativo">
+        <div class="theory-block">
+          <h2>Accusativo (der 4. Fall)</h2>
+          <p>L'accusativo è il caso dell'<strong>oggetto diretto</strong>: chi o cosa riceve l'azione. Risponde alla domanda <code>Wen? Was?</code> (Chi? Cosa? — con verbo transitivo)</p>
+          <div class="rule-box">📌 <strong>Cambia solo il maschile!</strong> La variazione è <code>der → den</code> e <code>ein → einen</code>. Femminile, neutro e plurale restano invariati rispetto al nominativo.</div>
+
+          <h3>Articoli al caso accusativo</h3>
+          <table class="case-table">
+            <thead><tr><th>Genere</th><th>Art. determinativo</th><th>Art. indeterminativo</th><th>kein</th></tr></thead>
+            <tbody>
+              <tr><td class="case-name">Maschile</td><td class="hl">den ← cambia!</td><td class="hl">einen ← cambia!</td><td class="hl">keinen ← cambia!</td></tr>
+              <tr><td class="case-name">Femminile</td><td>die</td><td>eine</td><td>keine</td></tr>
+              <tr><td class="case-name">Neutro</td><td>das</td><td>ein</td><td>kein</td></tr>
+              <tr><td class="case-name">Plurale</td><td>die</td><td>—</td><td>keine</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Pronomi personali all'accusativo</h3>
+          <table class="case-table">
+            <thead><tr><th>Nominativo</th><th>Accusativo</th><th>Traduzione</th></tr></thead>
+            <tbody>
+              <tr><td>ich</td><td class="hl">mich</td><td>me</td></tr>
+              <tr><td>du</td><td class="hl">dich</td><td>te</td></tr>
+              <tr><td>er</td><td class="hl">ihn</td><td>lui</td></tr>
+              <tr><td>sie (lei)</td><td class="hl">sie</td><td>lei</td></tr>
+              <tr><td>es</td><td class="hl">es</td><td>lo/la</td></tr>
+              <tr><td>wir</td><td class="hl">uns</td><td>noi/ci</td></tr>
+              <tr><td>ihr</td><td class="hl">euch</td><td>voi/vi</td></tr>
+              <tr><td>sie/Sie</td><td class="hl">sie/Sie</td><td>loro/Li</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Verbi che reggono l'accusativo (selezione)</h3>
+          <p><code>haben</code> · <code>kaufen</code> · <code>sehen</code> · <code>kennen</code> · <code>brauchen</code> · <code>lieben</code> · <code>nehmen</code> · <code>trinken</code> · <code>essen</code> · <code>finden</code> · <code>machen</code> · <code>besuchen</code></p>
+        </div>
+      </div>
+
+      <!-- DATIVO -->
+      <div class="gram-section" id="gs-dativo">
+        <div class="theory-block">
+          <h2>Dativo (der 3. Fall)</h2>
+          <p>Il dativo è il caso dell'<strong>oggetto indiretto</strong>: a chi / per chi. Risponde a <code>Wem?</code> (A chi?). Cambia in tutti i generi!</p>
+          <div class="rule-box">📌 Nel dativo plurale si aggiunge <code>-n</code> al sostantivo (se non finisce già in -n o -s): <code>die Kinder → den Kindern</code></div>
+
+          <h3>Articoli al dativo</h3>
+          <table class="case-table">
+            <thead><tr><th>Genere</th><th>Art. determinativo</th><th>Art. indeterminativo</th><th>kein</th></tr></thead>
+            <tbody>
+              <tr><td class="case-name">Maschile</td><td class="hl">dem</td><td class="hl">einem</td><td class="hl">keinem</td></tr>
+              <tr><td class="case-name">Femminile</td><td class="hl">der</td><td class="hl">einer</td><td class="hl">keiner</td></tr>
+              <tr><td class="case-name">Neutro</td><td class="hl">dem</td><td class="hl">einem</td><td class="hl">keinem</td></tr>
+              <tr><td class="case-name">Plurale</td><td class="hl">den (+n)</td><td>—</td><td class="hl">keinen</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Pronomi personali al dativo</h3>
+          <table class="case-table">
+            <thead><tr><th>Nominativo</th><th>Dativo</th><th>Traduzione</th></tr></thead>
+            <tbody>
+              <tr><td>ich</td><td class="hl">mir</td><td>a me</td></tr>
+              <tr><td>du</td><td class="hl">dir</td><td>a te</td></tr>
+              <tr><td>er</td><td class="hl">ihm</td><td>a lui</td></tr>
+              <tr><td>sie (lei)</td><td class="hl">ihr</td><td>a lei</td></tr>
+              <tr><td>es</td><td class="hl">ihm</td><td>a esso</td></tr>
+              <tr><td>wir</td><td class="hl">uns</td><td>a noi</td></tr>
+              <tr><td>ihr</td><td class="hl">euch</td><td>a voi</td></tr>
+              <tr><td>sie/Sie</td><td class="hl">ihnen/Ihnen</td><td>a loro/a Lei</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Verbi che reggono il dativo</h3>
+          <p><code>geben</code> · <code>helfen</code> · <code>danken</code> · <code>gefallen</code> · <code>gehören</code> · <code>folgen</code> · <code>glauben</code> · <code>antworten</code> · <code>gehören</code> · <code>schreiben</code> (a qc.) · <code>zeigen</code></p>
+        </div>
+      </div>
+
+      <!-- GENITIVO -->
+      <div class="gram-section" id="gs-genitivo">
+        <div class="theory-block">
+          <h2>Genitivo (der 2. Fall)</h2>
+          <p>Il genitivo esprime il <strong>possesso o appartenenza</strong>. Risponde a <code>Wessen?</code> (Di chi? Di cosa?). Nei sostantivi maschili e neutri si aggiunge spesso <code>-(e)s</code>.</p>
+          <div class="rule-box">📌 Nella lingua parlata e colloquiale il genitivo è spesso sostituito con <code>von + Dativ</code>: <code>das Haus meines Vaters → das Haus von meinem Vater</code></div>
+
+          <h3>Articoli al genitivo</h3>
+          <table class="case-table">
+            <thead><tr><th>Genere</th><th>Art. determinativo</th><th>Art. indeterminativo</th></tr></thead>
+            <tbody>
+              <tr><td class="case-name">Maschile</td><td class="hl">des (+s/es)</td><td class="hl">eines (+s/es)</td></tr>
+              <tr><td class="case-name">Femminile</td><td class="hl">der</td><td class="hl">einer</td></tr>
+              <tr><td class="case-name">Neutro</td><td class="hl">des (+s/es)</td><td class="hl">eines (+s/es)</td></tr>
+              <tr><td class="case-name">Plurale</td><td class="hl">der</td><td>—</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Aggettivi possessivi</h3>
+          <table class="case-table">
+            <thead><tr><th>Pronome</th><th>Possessivo</th><th>Genitivo m./n.</th><th>Genitivo f./pl.</th></tr></thead>
+            <tbody>
+              <tr><td>ich</td><td>mein</td><td class="hl">meines</td><td class="hl">meiner</td></tr>
+              <tr><td>du</td><td>dein</td><td class="hl">deines</td><td class="hl">deiner</td></tr>
+              <tr><td>er/es</td><td>sein</td><td class="hl">seines</td><td class="hl">seiner</td></tr>
+              <tr><td>sie (lei)</td><td>ihr</td><td class="hl">ihres</td><td class="hl">ihrer</td></tr>
+              <tr><td>wir</td><td>unser</td><td class="hl">unseres</td><td class="hl">unserer</td></tr>
+              <tr><td>ihr</td><td>euer</td><td class="hl">eures</td><td class="hl">eurer</td></tr>
+              <tr><td>sie/Sie</td><td>ihr/Ihr</td><td class="hl">ihres/Ihres</td><td class="hl">ihrer/Ihrer</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PREPOSIZIONI -->
+      <div class="gram-section" id="gs-preposizioni">
+        <div class="theory-block">
+          <h2>Preposizioni e i loro casi</h2>
+          <p>Ogni preposizione regge un caso specifico. Alcune preposizioni reggono accusativo o dativo a seconda del significato (moto vs. stato).</p>
+
+          <h3>Solo Accusativo</h3>
+          <div class="rule-box">
+            <code>durch</code> (attraverso) · <code>für</code> (per) · <code>gegen</code> (contro) · <code>ohne</code> (senza) · <code>um</code> (attorno, alle) · <code>bis</code> (fino a) · <code>entlang</code> (lungo)
+          </div>
+
+          <h3>Solo Dativo</h3>
+          <div class="rule-box">
+            <code>aus</code> (da, di) · <code>bei</code> (da, presso) · <code>mit</code> (con) · <code>nach</code> (dopo, verso) · <code>seit</code> (da, tempo) · <code>von</code> (da, di) · <code>zu</code> (a, verso) · <code>gegenüber</code> (di fronte) · <code>außer</code> (tranne)
+          </div>
+
+          <h3>Duale: Accusativo (moto) vs Dativo (stato)</h3>
+          <p>Queste preposizioni reggono l'<strong>accusativo</strong> con verbi di movimento (<em>Wohin?</em>) e il <strong>dativo</strong> con verbi di stato (<em>Wo?</em>):</p>
+          <table class="case-table">
+            <thead><tr><th>Preposizione</th><th>+ Accusativo (moto)</th><th>+ Dativo (stato)</th></tr></thead>
+            <tbody>
+              <tr><td><code>an</code></td><td>Ich gehe <span class="hl">an den</span> Fluss.</td><td>Ich bin <span class="hl-b">am</span> Fluss.</td></tr>
+              <tr><td><code>auf</code></td><td>Er stellt es <span class="hl">auf den</span> Tisch.</td><td>Es liegt <span class="hl-b">auf dem</span> Tisch.</td></tr>
+              <tr><td><code>in</code></td><td>Wir gehen <span class="hl">in die</span> Stadt.</td><td>Wir sind <span class="hl-b">in der</span> Stadt.</td></tr>
+              <tr><td><code>unter</code></td><td>Sie legt es <span class="hl">unter den</span> Stuhl.</td><td>Es ist <span class="hl-b">unter dem</span> Stuhl.</td></tr>
+              <tr><td><code>über</code></td><td>Der Vogel fliegt <span class="hl">über die</span> Brücke.</td><td>Der Vogel ist <span class="hl-b">über der</span> Brücke.</td></tr>
+              <tr><td><code>neben</code></td><td>Stell es <span class="hl">neben den</span> Schrank.</td><td>Es steht <span class="hl-b">neben dem</span> Schrank.</td></tr>
+              <tr><td><code>vor</code></td><td>Geh <span class="hl">vor die</span> Tür.</td><td>Er steht <span class="hl-b">vor der</span> Tür.</td></tr>
+              <tr><td><code>hinter</code></td><td>Geh <span class="hl">hinter das</span> Haus.</td><td>Er ist <span class="hl-b">hinter dem</span> Haus.</td></tr>
+              <tr><td><code>zwischen</code></td><td>Leg es <span class="hl">zwischen die</span> Bücher.</td><td>Es liegt <span class="hl-b">zwischen den</span> Büchern.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ VERBI ══════════════ -->
+    <div class="panel" id="panel-verbi">
+      <div class="verb-search">
+        <input type="text" id="verbSearch" placeholder="Cerca un verbo (es. sein, haben, gehen...)" oninput="filterVerbs()">
+        <select id="verbType" onchange="filterVerbs()">
+          <option value="">Tutti i tipi</option>
+          <option value="reg">Regolari</option>
+          <option value="irr">Irregolari</option>
+          <option value="modal">Modali</option>
+        </select>
+      </div>
+      <div id="verbList"></div>
+    </div>
+
+    <!-- ══════════════ TEMPI VERBALI ══════════════ -->
+    <div class="panel" id="panel-tempi">
+      <ul class="tense-list" id="tenseList"></ul>
+    </div>
+
+    <!-- ══════════════ GRAMMATICA ══════════════ -->
+    <div class="panel" id="panel-grammatica">
+      <div class="gram-nav">
+        <button class="gram-tab active" onclick="showGramSec('g-articoli',this)">Articoli</button>
+        <button class="gram-tab" onclick="showGramSec('g-aggettivi',this)">Aggettivi</button>
+        <button class="gram-tab" onclick="showGramSec('g-plurale',this)">Plurale</button>
+        <button class="gram-tab" onclick="showGramSec('g-negazione',this)">Negazione</button>
+        <button class="gram-tab" onclick="showGramSec('g-ordine',this)">Ordine parole</button>
+      </div>
+
+      <div class="gram-section active" id="gs-g-articoli">
+        <div class="theory-block">
+          <h2>Gli articoli tedeschi</h2>
+          <p>Il tedesco ha tre generi grammaticali: maschile (<code>der</code>), femminile (<code>die</code>) e neutro (<code>das</code>). Il genere spesso non corrisponde a quello italiano e va imparato con ogni sostantivo.</p>
+          <h3>Trucchi per ricordare il genere</h3>
+          <div class="rule-box">🔵 <strong>der (maschile):</strong> sostantivi terminanti in -er, -ling, -ismus, -or, stagioni, mesi, giorni, bevande alcoliche, auto, treni.</div>
+          <div class="rule-box">🔴 <strong>die (femminile):</strong> terminazioni -ung, -heit, -keit, -schaft, -tion, -tät, -ik, -ie, numeri cardinali come sostantivi, molti fiori, piante.</div>
+          <div class="rule-box">🟢 <strong>das (neutro):</strong> infiniti sostantivati (das Essen), terminazioni -chen, -lein, -ment, -um, -ium, colori come sostantivi, lettere dell'alfabeto, diminutivi.</div>
+
+          <h3>Contrazione di preposizione + articolo</h3>
+          <table class="case-table">
+            <thead><tr><th>Preposizione</th><th>+ dem</th><th>+ das</th><th>+ der</th><th>+ den</th></tr></thead>
+            <tbody>
+              <tr><td><code>an</code></td><td class="hl">am</td><td class="hl">ans</td><td>—</td><td>—</td></tr>
+              <tr><td><code>auf</code></td><td>—</td><td class="hl">aufs</td><td>—</td><td>—</td></tr>
+              <tr><td><code>bei</code></td><td class="hl">beim</td><td>—</td><td>—</td><td>—</td></tr>
+              <tr><td><code>in</code></td><td class="hl">im</td><td class="hl">ins</td><td>—</td><td>—</td></tr>
+              <tr><td><code>von</code></td><td class="hl">vom</td><td>—</td><td>—</td><td>—</td></tr>
+              <tr><td><code>zu</code></td><td class="hl">zum</td><td>—</td><td class="hl">zur</td><td>—</td></tr>
+              <tr><td><code>durch</code></td><td>—</td><td class="hl">durchs</td><td>—</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="gram-section" id="gs-g-aggettivi">
+        <div class="theory-block">
+          <h2>Declinazione degli aggettivi</h2>
+          <p>Gli aggettivi tedeschi si declinano in base a genere, caso e tipo di articolo che li precede (forte, debole o misto).</p>
+          <h3>Declinazione debole (dopo articolo determinativo)</h3>
+          <table class="case-table">
+            <thead><tr><th>Caso</th><th>Maschile</th><th>Femminile</th><th>Neutro</th><th>Plurale</th></tr></thead>
+            <tbody>
+              <tr><td>Nom.</td><td>der alt<span class="hl">e</span> Mann</td><td>die alt<span class="hl">e</span> Frau</td><td>das alt<span class="hl">e</span> Kind</td><td>die alt<span class="hl">en</span></td></tr>
+              <tr><td>Akk.</td><td>den alt<span class="hl">en</span> Mann</td><td>die alt<span class="hl">e</span> Frau</td><td>das alt<span class="hl">e</span> Kind</td><td>die alt<span class="hl">en</span></td></tr>
+              <tr><td>Dat.</td><td>dem alt<span class="hl">en</span> Mann</td><td>der alt<span class="hl">en</span> Frau</td><td>dem alt<span class="hl">en</span> Kind</td><td>den alt<span class="hl">en</span></td></tr>
+              <tr><td>Gen.</td><td>des alt<span class="hl">en</span> Mannes</td><td>der alt<span class="hl">en</span> Frau</td><td>des alt<span class="hl">en</span> Kindes</td><td>der alt<span class="hl">en</span></td></tr>
+            </tbody>
+          </table>
+          <h3>Declinazione forte (senza articolo)</h3>
+          <table class="case-table">
+            <thead><tr><th>Caso</th><th>Maschile</th><th>Femminile</th><th>Neutro</th><th>Plurale</th></tr></thead>
+            <tbody>
+              <tr><td>Nom.</td><td>alt<span class="hl">er</span> Wein</td><td>alt<span class="hl">e</span> Milch</td><td>alt<span class="hl">es</span> Bier</td><td>alt<span class="hl">e</span></td></tr>
+              <tr><td>Akk.</td><td>alt<span class="hl">en</span> Wein</td><td>alt<span class="hl">e</span> Milch</td><td>alt<span class="hl">es</span> Bier</td><td>alt<span class="hl">e</span></td></tr>
+              <tr><td>Dat.</td><td>alt<span class="hl">em</span> Wein</td><td>alt<span class="hl">er</span> Milch</td><td>alt<span class="hl">em</span> Bier</td><td>alt<span class="hl">en</span></td></tr>
+              <tr><td>Gen.</td><td>alt<span class="hl">en</span> Weines</td><td>alt<span class="hl">er</span> Milch</td><td>alt<span class="hl">en</span> Biers</td><td>alt<span class="hl">er</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="gram-section" id="gs-g-plurale">
+        <div class="theory-block">
+          <h2>Formazione del plurale</h2>
+          <p>Non esiste una regola universale come in italiano. Ogni sostantivo va imparato con il suo plurale. Esistono però 5 categorie principali.</p>
+          <table class="case-table">
+            <thead><tr><th>Tipo</th><th>Singolare</th><th>Plurale</th><th>Regola</th></tr></thead>
+            <tbody>
+              <tr><td>Nessuna desinenza</td><td>der Lehrer</td><td>die Lehrer</td><td>Sostantivi in -er, -el, -en (m/n)</td></tr>
+              <tr><td>Umlaut</td><td>der Bruder</td><td>die Brüder</td><td>Umlaut sulla vocale radicale</td></tr>
+              <tr><td>+ -e</td><td>der Tag</td><td>die Tage</td><td>Molti maschili monosillabi</td></tr>
+              <tr><td>+ Umlaut -e</td><td>die Nacht</td><td>die Nächte</td><td>Molti femminili</td></tr>
+              <tr><td>+ -er / Umlaut -er</td><td>das Kind</td><td>die Kinder</td><td>Molti neutri</td></tr>
+              <tr><td>+ -en / -n</td><td>die Frau</td><td>die Frauen</td><td>Femminili in -e, -ung, -heit…</td></tr>
+              <tr><td>+ -s</td><td>das Auto</td><td>die Autos</td><td>Parole straniere, abbreviazioni</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="gram-section" id="gs-g-negazione">
+        <div class="theory-block">
+          <h2>La negazione: nicht vs kein</h2>
+          <p>In tedesco si negano frasi e sintagmi verbali con <code>nicht</code> e sostantivi con articolo indeterminativo o senza articolo con <code>kein</code>.</p>
+          <div class="rule-box">📌 <code>kein/keine/kein</code> = non un / nessun — nega sostantivi con articolo indeterminativo o senza articolo.</div>
+          <div class="rule-box">📌 <code>nicht</code> nega tutto il resto: verbi, aggettivi, avverbi, sostantivi con articolo determinativo.</div>
+          <table class="case-table">
+            <thead><tr><th>Affermativo</th><th>Negato con kein</th></tr></thead>
+            <tbody>
+              <tr><td>Ich habe <em>einen</em> Bruder.</td><td>Ich habe <span class="hl">keinen</span> Bruder.</td></tr>
+              <tr><td>Das ist <em>ein</em> Problem.</td><td>Das ist <span class="hl">kein</span> Problem.</td></tr>
+              <tr><td>Ich trinke <em>Kaffee</em>.</td><td>Ich trinke <span class="hl">keinen</span> Kaffee.</td></tr>
+            </tbody>
+          </table>
+          <table class="case-table" style="margin-top:10px;">
+            <thead><tr><th>Affermativo</th><th>Negato con nicht</th></tr></thead>
+            <tbody>
+              <tr><td>Er kommt <em>heute</em>.</td><td>Er kommt <span class="hl">nicht</span> heute.</td></tr>
+              <tr><td>Ich mag <em>den</em> Film.</td><td>Ich mag den Film <span class="hl">nicht</span>.</td></tr>
+              <tr><td>Sie ist <em>müde</em>.</td><td>Sie ist <span class="hl">nicht</span> müde.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="gram-section" id="gs-g-ordine">
+        <div class="theory-block">
+          <h2>Ordine delle parole in tedesco</h2>
+          <p>La regola fondamentale: il verbo coniugato è <strong>sempre in seconda posizione</strong> nella frase principale.</p>
+          <div class="rule-box">📌 Posizione 1 (qualsiasi elemento) → Posizione 2 (verbo coniugato) → Soggetto (se non in P1) → ... → Fine frase (infinito/participio)</div>
+          <h3>Inversione soggetto-verbo</h3>
+          <table class="case-table">
+            <thead><tr><th>P1</th><th>P2 (verbo)</th><th>Resto</th></tr></thead>
+            <tbody>
+              <tr><td>Ich</td><td>gehe</td><td>morgen ins Kino.</td></tr>
+              <tr><td>Morgen</td><td>gehe</td><td>ich ins Kino.</td></tr>
+              <tr><td>Ins Kino</td><td>gehe</td><td>ich morgen.</td></tr>
+            </tbody>
+          </table>
+          <h3>Frase subordinata: verbo in fondo</h3>
+          <p>Con congiunzioni subordinanti (<code>weil, dass, wenn, obwohl, als…</code>) il verbo va alla fine:</p>
+          <div class="rule-box">Ich gehe nicht ins Kino, <code>weil</code> ich krank <strong>bin</strong>.<br>Non vado al cinema perché sono malato.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ TRACCIAMENTO ══════════════ -->
+    <div class="panel" id="panel-tracciamento">
+      <div class="track-grid" id="trackGrid"></div>
+    </div>
+
+  </div><!-- /content -->
+</main>
+
+<!-- ══════════════ MODAL PAROLE PERSONALI ══════════════ -->
+<div class="modal-overlay" id="customModal" onclick="handleOverlayClick(event)">
+  <div class="modal">
+    <h2>✏️ Le mie parole</h2>
+
+    <!-- Form aggiungi -->
+    <div style="background:var(--blue-50);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin-bottom:20px;">
+      <div style="font-size:12px;font-weight:700;color:var(--blue-700);text-transform:uppercase;letter-spacing:0.7px;margin-bottom:14px;">Aggiungi nuova parola</div>
+      <div class="modal-form">
+        <div class="form-group">
+          <label>Articolo</label>
+          <select id="newArt">
+            <option value="">— (verbo/avv.)</option>
+            <option value="der">der (maschile)</option>
+            <option value="die">die (femminile)</option>
+            <option value="das">das (neutro)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Livello</label>
+          <select id="newLvl">
+            <option>A1.1</option>
+            <option selected>A1.2</option>
+            <option>A2.1</option>
+            <option>A2.2</option>
+            <option>B1.1</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Parola tedesca *</label>
+          <input type="text" id="newDe" placeholder="es. die Küche" oninput="autoFillArticle(this)">
+        </div>
+        <div class="form-group">
+          <label>Traduzione italiana *</label>
+          <input type="text" id="newIt" placeholder="es. la cucina">
+        </div>
+        <div class="form-group full">
+          <label>Frase d'esempio (opzionale)</label>
+          <input type="text" id="newEx" placeholder="es. Die Küche ist groß. — La cucina è grande.">
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button class="btn btn-primary" onclick="addCustomWord()">+ Aggiungi</button>
+      </div>
+    </div>
+
+    <!-- Lista parole salvate -->
+    <div style="font-size:12px;font-weight:700;color:var(--blue-700);text-transform:uppercase;letter-spacing:0.7px;margin-bottom:10px;">
+      Parole salvate <span id="savedCount" style="color:var(--text-3);font-weight:400;text-transform:none;font-size:12px;"></span>
+    </div>
+    <div class="custom-list" id="customList">
+      <div class="custom-list-empty" id="emptyMsg">Nessuna parola ancora. Aggiungine una sopra! 👆</div>
+    </div>
+
+    <div style="display:flex;gap:10px;justify-content:space-between;align-items:center;padding-top:4px;border-top:1px solid var(--border);">
+      <button class="btn btn-ghost" onclick="exportCustomWords()" style="font-size:12px;">⬇ Esporta JSON</button>
+      <div style="display:flex;gap:8px;">
+        <label class="btn btn-ghost" style="font-size:12px;cursor:pointer;">
+          ⬆ Importa JSON <input type="file" accept=".json" onchange="importCustomWords(event)" style="display:none">
+        </label>
+        <button class="btn btn-primary" onclick="closeCustomModal()">Chiudi</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── DATA ──────────────────────────────────────────────
+const VOCAB = [
+  {art:'der',de:'Mann',it:'uomo',cat:'Nomi',lvl:'A1.1',ex:'Der Mann arbeitet.'},
+  {art:'die',de:'Frau',it:'donna / moglie',cat:'Nomi',lvl:'A1.1',ex:'Die Frau liest.'},
+  {art:'das',de:'Kind',it:'bambino',cat:'Nomi',lvl:'A1.1',ex:'Das Kind spielt.'},
+  {art:'das',de:'Haus',it:'casa',cat:'Nomi',lvl:'A1.1',ex:'Das Haus ist groß.'},
+  {art:'die',de:'Schule',it:'scuola',cat:'Nomi',lvl:'A1.1',ex:'Die Schule beginnt um 8 Uhr.'},
+  {art:'der',de:'Hund',it:'cane',cat:'Nomi',lvl:'A1.1',ex:'Der Hund bellt.'},
+  {art:'die',de:'Katze',it:'gatto (f)',cat:'Nomi',lvl:'A1.1',ex:'Die Katze schläft.'},
+  {art:'das',de:'Buch',it:'libro',cat:'Nomi',lvl:'A1.1',ex:'Das Buch ist interessant.'},
+  {art:'die',de:'Stadt',it:'città',cat:'Nomi',lvl:'A1.2',ex:'Die Stadt ist groß.'},
+  {art:'der',de:'Freund',it:'amico',cat:'Nomi',lvl:'A1.2',ex:'Mein Freund heißt Max.'},
+  {art:'die',de:'Zeit',it:'tempo / ora',cat:'Nomi',lvl:'A1.2',ex:'Ich habe keine Zeit.'},
+  {art:'das',de:'Wasser',it:'acqua',cat:'Nomi',lvl:'A1.1',ex:'Ich trinke Wasser.'},
+  {art:'der',de:'Zug',it:'treno',cat:'Nomi',lvl:'A1.2',ex:'Der Zug kommt um 10 Uhr.'},
+  {art:'die',de:'Straße',it:'strada',cat:'Nomi',lvl:'A1.2',ex:'Die Straße ist lang.'},
+  {art:'das',de:'Geld',it:'denaro',cat:'Nomi',lvl:'A1.2',ex:'Hast du Geld?'},
+  {art:'',de:'gehen',it:'andare',cat:'Verbi',lvl:'A1.1',ex:'Ich gehe nach Hause.'},
+  {art:'',de:'kommen',it:'venire',cat:'Verbi',lvl:'A1.1',ex:'Er kommt aus Italien.'},
+  {art:'',de:'haben',it:'avere',cat:'Verbi',lvl:'A1.1',ex:'Sie hat einen Bruder.'},
+  {art:'',de:'sein',it:'essere',cat:'Verbi',lvl:'A1.1',ex:'Das ist gut.'},
+  {art:'',de:'machen',it:'fare',cat:'Verbi',lvl:'A1.1',ex:'Was machst du?'},
+  {art:'',de:'kaufen',it:'comprare',cat:'Verbi',lvl:'A1.2',ex:'Ich kaufe Brot.'},
+  {art:'',de:'schreiben',it:'scrivere',cat:'Verbi',lvl:'A1.2',ex:'Sie schreibt einen Brief.'},
+  {art:'',de:'lesen',it:'leggere',cat:'Verbi',lvl:'A1.2',ex:'Er liest ein Buch.'},
+  {art:'',de:'groß',it:'grande',cat:'Aggettivi',lvl:'A1.1',ex:'Das Haus ist groß.'},
+  {art:'',de:'klein',it:'piccolo',cat:'Aggettivi',lvl:'A1.1',ex:'Das Kind ist klein.'},
+  {art:'',de:'alt',it:'vecchio',cat:'Aggettivi',lvl:'A1.1',ex:'Das ist ein altes Haus.'},
+  {art:'',de:'neu',it:'nuovo',cat:'Aggettivi',lvl:'A1.1',ex:'Das ist ein neues Auto.'},
+  {art:'',de:'schnell',it:'veloce',cat:'Aggettivi',lvl:'A1.2',ex:'Der Zug ist schnell.'},
+  {art:'',de:'gut',it:'buono / bene',cat:'Aggettivi',lvl:'A1.1',ex:'Das ist gut!'},
+  {art:'',de:'immer',it:'sempre',cat:'Avverbi',lvl:'A1.2',ex:'Er kommt immer pünktlich.'},
+  {art:'',de:'nie',it:'mai',cat:'Avverbi',lvl:'A1.2',ex:'Ich gehe nie ins Kino.'},
+  {art:'die',de:'Arbeit',it:'lavoro',cat:'Nomi',lvl:'A2.1',ex:'Die Arbeit ist interessant.'},
+  {art:'der',de:'Beruf',it:'professione',cat:'Nomi',lvl:'A2.1',ex:'Mein Beruf ist Arzt.'},
+  {art:'die',de:'Reise',it:'viaggio',cat:'Nomi',lvl:'A2.1',ex:'Die Reise war toll.'},
+  {art:'das',de:'Gespräch',it:'conversazione',cat:'Nomi',lvl:'A2.2',ex:'Das Gespräch war lang.'},
+  {art:'',de:'verstehen',it:'capire',cat:'Verbi',lvl:'A2.1',ex:'Ich verstehe dich nicht.'},
+  {art:'',de:'erklären',it:'spiegare',cat:'Verbi',lvl:'A2.1',ex:'Kannst du das erklären?'},
+  {art:'',de:'wegen',it:'a causa di',cat:'Preposizioni',lvl:'B1.1',ex:'Wegen des Wetters bleiben wir zu Hause.'},
+  {art:'',de:'trotz',it:'nonostante',cat:'Preposizioni',lvl:'B1.1',ex:'Trotz der Kälte geht er spazieren.'},
+  {art:'die',de:'Möglichkeit',it:'possibilità',cat:'Nomi',lvl:'B1.1',ex:'Es gibt viele Möglichkeiten.'},
+];
+
+const VERBS = [
+  {de:'sein', it:'essere', type:'irr', forms:{
+    präsens:[['ich','bin'],['du','bist'],['er/sie/es','ist'],['wir','sind'],['ihr','seid'],['sie/Sie','sind']],
+    präteritum:[['ich','war'],['du','warst'],['er/sie/es','war'],['wir','waren'],['ihr','wart'],['sie/Sie','waren']],
+    perfekt:[['—','ist gewesen']],
+    futur:[['ich','werde sein'],['du','wirst sein'],['er/sie/es','wird sein']]
+  }},
+  {de:'haben', it:'avere', type:'irr', forms:{
+    präsens:[['ich','habe'],['du','hast'],['er/sie/es','hat'],['wir','haben'],['ihr','habt'],['sie/Sie','haben']],
+    präteritum:[['ich','hatte'],['du','hattest'],['er/sie/es','hatte'],['wir','hatten'],['ihr','hattet'],['sie/Sie','hatten']],
+    perfekt:[['—','hat gehabt']],
+    futur:[['ich','werde haben'],['du','wirst haben'],['er/sie/es','wird haben']]
+  }},
+  {de:'gehen', it:'andare', type:'irr', forms:{
+    präsens:[['ich','gehe'],['du','gehst'],['er/sie/es','geht'],['wir','gehen'],['ihr','geht'],['sie/Sie','gehen']],
+    präteritum:[['ich','ging'],['du','gingst'],['er/sie/es','ging'],['wir','gingen'],['ihr','gingt'],['sie/Sie','gingen']],
+    perfekt:[['—','ist gegangen']],
+    futur:[['ich','werde gehen'],['du','wirst gehen']]
+  }},
+  {de:'kommen', it:'venire', type:'irr', forms:{
+    präsens:[['ich','komme'],['du','kommst'],['er/sie/es','kommt'],['wir','kommen'],['ihr','kommt'],['sie/Sie','kommen']],
+    präteritum:[['ich','kam'],['du','kamst'],['er/sie/es','kam'],['wir','kamen'],['ihr','kamt'],['sie/Sie','kamen']],
+    perfekt:[['—','ist gekommen']],
+    futur:[['ich','werde kommen']]
+  }},
+  {de:'machen', it:'fare', type:'reg', forms:{
+    präsens:[['ich','mache'],['du','machst'],['er/sie/es','macht'],['wir','machen'],['ihr','macht'],['sie/Sie','machen']],
+    präteritum:[['ich','machte'],['du','machtest'],['er/sie/es','machte'],['wir','machten'],['ihr','machtet'],['sie/Sie','machten']],
+    perfekt:[['—','hat gemacht']],
+    futur:[['ich','werde machen']]
+  }},
+  {de:'können', it:'potere', type:'modal', forms:{
+    präsens:[['ich','kann'],['du','kannst'],['er/sie/es','kann'],['wir','können'],['ihr','könnt'],['sie/Sie','können']],
+    präteritum:[['ich','konnte'],['du','konntest'],['er/sie/es','konnte'],['wir','konnten'],['ihr','konntet'],['sie/Sie','konnten']],
+    perfekt:[['—','hat können (gekonnt)']],
+    futur:[['ich','werde können']]
+  }},
+  {de:'müssen', it:'dovere (necessità)', type:'modal', forms:{
+    präsens:[['ich','muss'],['du','musst'],['er/sie/es','muss'],['wir','müssen'],['ihr','müsst'],['sie/Sie','müssen']],
+    präteritum:[['ich','musste'],['du','musstest'],['er/sie/es','musste'],['wir','mussten'],['ihr','musstet'],['sie/Sie','mussten']],
+    perfekt:[['—','hat müssen (gemusst)']],
+    futur:[]
+  }},
+  {de:'wollen', it:'volere', type:'modal', forms:{
+    präsens:[['ich','will'],['du','willst'],['er/sie/es','will'],['wir','wollen'],['ihr','wollt'],['sie/Sie','wollen']],
+    präteritum:[['ich','wollte'],['du','wolltest'],['er/sie/es','wollte'],['wir','wollten'],['ihr','wolltet'],['sie/Sie','wollten']],
+    perfekt:[['—','hat gewollt']],
+    futur:[]
+  }},
+  {de:'sollen', it:'dovere (obbligo)', type:'modal', forms:{
+    präsens:[['ich','soll'],['du','sollst'],['er/sie/es','soll'],['wir','sollen'],['ihr','sollt'],['sie/Sie','sollen']],
+    präteritum:[['ich','sollte'],['du','solltest'],['er/sie/es','sollte'],['wir','sollten'],['ihr','solltet'],['sie/Sie','sollten']],
+    perfekt:[['—','hat gesollt']],
+    futur:[]
+  }},
+  {de:'lesen', it:'leggere', type:'irr', forms:{
+    präsens:[['ich','lese'],['du','liest'],['er/sie/es','liest'],['wir','lesen'],['ihr','lest'],['sie/Sie','lesen']],
+    präteritum:[['ich','las'],['du','last'],['er/sie/es','las'],['wir','lasen'],['ihr','last'],['sie/Sie','lasen']],
+    perfekt:[['—','hat gelesen']],
+    futur:[]
+  }},
+  {de:'schreiben', it:'scrivere', type:'irr', forms:{
+    präsens:[['ich','schreibe'],['du','schreibst'],['er/sie/es','schreibt'],['wir','schreiben'],['ihr','schreibt'],['sie/Sie','schreiben']],
+    präteritum:[['ich','schrieb'],['du','schriebst'],['er/sie/es','schrieb'],['wir','schrieben'],['ihr','schriebt'],['sie/Sie','schrieben']],
+    perfekt:[['—','hat geschrieben']],
+    futur:[]
+  }},
+  {de:'kaufen', it:'comprare', type:'reg', forms:{
+    präsens:[['ich','kaufe'],['du','kaufst'],['er/sie/es','kauft'],['wir','kaufen'],['ihr','kauft'],['sie/Sie','kaufen']],
+    präteritum:[['ich','kaufte'],['du','kauftest'],['er/sie/es','kaufte'],['wir','kauften'],['ihr','kauftet'],['sie/Sie','kauften']],
+    perfekt:[['—','hat gekauft']],
+    futur:[]
+  }},
+];
+
+const TENSES = [
+  {name:'Präsens — Presente', badge:'A1.1',
+   desc:`Il presente (Präsens) descrive azioni che avvengono ora, abitudini, verità generali e, spesso, il futuro prossimo pianificato.`,
+   formation:`<strong>Formazione:</strong> radice verbale + desinenze: <code>-e, -st, -t, -en, -t, -en</code>.<br>Esempio: <em>machen</em> → mache, machst, macht, machen, macht, machen.`,
+   extra:`<strong>Attenzione:</strong> i verbi con radice in -t/-d aggiungono una -e- eufonica: <code>arbeiten → du arbeitest</code>. Verbi forti con cambio vocalico: <code>lesen → er liest</code>, <code>fahren → er fährt</code>.`
+  },
+  {name:'Perfekt — Passato prossimo', badge:'A2.1',
+   desc:`Il Perfekt è il tempo passato più usato nel parlato tedesco. Equivale al passato prossimo e remoto italiano.`,
+   formation:`<strong>Formazione:</strong> <code>haben</code> o <code>sein</code> (coniugato) + participio passato (Partizip II) alla fine.<br><code>Ich habe Kaffee getrunken.</code> / <code>Sie ist nach Berlin gefahren.</code>`,
+   extra:`<strong>haben vs sein:</strong> si usa <code>sein</code> con verbi di moto verso una meta (gehen, fahren, fliegen, kommen...) e cambiamento di stato (aufwachen, einschlafen, sterben...). Tutti gli altri usano <code>haben</code>.<br><strong>Partizip II:</strong> verbi regolari → <code>ge- + radice + -t</code> (gemacht). Verbi irregolari → <code>ge- + radice modificata + -en</code> (geschrieben, gelesen). Verbi con prefisso inseparabile (-be, -er, -ver, -zer, -ent, -emp, -ge) non prendono il <code>ge-</code>.`
+  },
+  {name:'Präteritum — Passato narrativo', badge:'A2.2',
+   desc:`Il Präteritum è il tempo passato della lingua scritta (romanzi, giornali) e viene usato nel parlato per sein e haben. In italiano corrisponde al passato remoto/imperfetto letterario.`,
+   formation:`<strong>Regolari:</strong> radice + <code>-te, -test, -te, -ten, -tet, -ten</code><br><code>kaufen → ich kaufte, du kauftest…</code><br><strong>Irregolari:</strong> cambio della radice + desinenze: <code>-Ø, -st, -Ø, -en, -t, -en</code><br><code>gehen → ich ging, du gingst…</code>`,
+   extra:`<strong>Uso vs Perfekt:</strong> nel parlato del sud Germania e Austria il Perfekt è preferito anche per il racconto. Il Präteritum è quasi sempre usato scritto. Eccezioni importanti: <code>sein → war</code> e <code>haben → hatte</code> si usano anche nel parlato.`
+  },
+  {name:'Futur I — Futuro semplice', badge:'B1.1',
+   desc:`Il Futur I esprime azioni future o supposizioni. Nella lingua parlata il presente + un avverbio di tempo (morgen, bald…) sostituisce spesso il Futur I.`,
+   formation:`<strong>Formazione:</strong> <code>werden</code> (coniugato, P2) + infinito (in fondo alla frase).<br><code>Ich werde morgen kommen.</code> — Verrò domani.`,
+   extra:`<strong>werden</strong> si coniuga: werde, wirst, wird, werden, werdet, werden.<br>In frasi subordinate: <code>…dass ich morgen kommen werde.</code>`
+  },
+  {name:'Konjunktiv II — Congiuntivo/Condizionale', badge:'B1.1',
+   desc:`Il Konjunktiv II esprime situazioni irreali, desideri, cortesia e ipotesi. Corrisponde al condizionale italiano.`,
+   formation:`<strong>Forme più comuni:</strong> <code>wäre</code> (sarei), <code>hätte</code> (avrei), <code>würde + infinito</code> (farei ecc.).<br><code>Ich würde gern kommen.</code> — Verrei volentieri.<br><code>Wenn ich Zeit hätte, würde ich lernen.</code> — Se avessi tempo, studierei.`,
+   extra:`<strong>Würde-Form:</strong> è la forma più versatile: <code>würde + infinito</code>. Usata con quasi tutti i verbi. Solo <code>sein, haben, mögen, dürfen, können, müssen, sollen, wollen</code> usano le forme proprie del Konjunktiv II (wäre, hätte, möchte, dürfte, könnte, müsste, sollte, wollte).`
+  },
+  {name:'Plusquamperfekt — Trapassato', badge:'B1.1',
+   desc:`Il Plusquamperfekt descrive un'azione avvenuta prima di un'altra azione nel passato. Corrisponde al trapassato prossimo/remoto italiano.`,
+   formation:`<strong>Formazione:</strong> <code>hatten</code> o <code>waren</code> (Präteritum) + Partizip II.<br><code>Als ich ankam, hatte er schon gegessen.</code> — Quando arrivai, aveva già mangiato.`,
+   extra:`Stessa logica di haben/sein del Perfekt: usa <code>sein</code> con verbi di moto e cambiamento di stato, <code>haben</code> con tutti gli altri.`
+  },
+];
+
+// ─── NAV ────────────────────────────────────────────────
+const navItems = document.querySelectorAll('.nav-item[data-panel]');
+const panels = document.querySelectorAll('.panel');
+const titles = {
+  dashboard:'Dashboard', flashcards:'Flash Card',
+  vocabolario:'Vocabolario', ascolto:'Ascolto',
+  casi:'I Casi Tedeschi', verbi:'Verbi & Coniugazioni',
+  tempi:'Tempi Verbali', grammatica:'Grammatica',
+  tracciamento:'Tracciamento Attività'
+};
+
+navItems.forEach(item => {
+  item.addEventListener('click', () => {
+    navItems.forEach(n => n.classList.remove('active'));
+    item.classList.add('active');
+    const p = item.dataset.panel;
+    panels.forEach(pan => pan.classList.remove('active'));
+    document.getElementById('panel-'+p).classList.add('active');
+    document.getElementById('pageTitle').textContent = titles[p] || p;
+  });
+});
+
+// ─── GRAM TABS ──────────────────────────────────────────
+function showGramSec(id, btn) {
+  const parent = btn.closest('.panel');
+  parent.querySelectorAll('.gram-tab').forEach(t => t.classList.remove('active'));
+  parent.querySelectorAll('.gram-section').forEach(s => s.classList.remove('active'));
+  btn.classList.add('active');
+  const el = parent.querySelector('#gs-'+id);
+  if(el) el.classList.add('active');
+}
+
+// ─── PAROLE PERSONALI ─────────────────────────────────────
+const STORAGE_KEY = 'deutsch_custom_words';
+
+function loadCustomWords() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+  catch(e) { return []; }
+}
+function saveCustomWords(arr) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+}
+
+let customWords = loadCustomWords();
+
+function updateCustomBadge() {
+  document.getElementById('customCountBadge').textContent = customWords.length;
+}
+
+function renderCustomList() {
+  const list = document.getElementById('customList');
+  const empty = document.getElementById('emptyMsg');
+  const count = document.getElementById('savedCount');
+  count.textContent = `(${customWords.length} parole)`;
+
+  if(!customWords.length) {
+    list.innerHTML = '<div class="custom-list-empty">Nessuna parola ancora. Aggiungine una sopra! 👆</div>';
+    return;
+  }
+  list.innerHTML = customWords.map((w,i) => `
+    <div class="custom-word-row">
+      <span class="cwr-art">${w.art||''}</span>
+      <span class="cwr-de">${w.de}</span>
+      <span class="cwr-it">${w.it}</span>
+      <span class="cwr-lvl">${w.lvl}</span>
+      <button class="cwr-del" onclick="deleteCustomWord(${i})" title="Elimina">×</button>
+    </div>
+  `).join('');
+}
+
+function autoFillArticle(input) {
+  const v = input.value.trim();
+  const sel = document.getElementById('newArt');
+  if(v.toLowerCase().startsWith('der ')) { sel.value='der'; input.value = v.slice(4); }
+  else if(v.toLowerCase().startsWith('die ')) { sel.value='die'; input.value = v.slice(4); }
+  else if(v.toLowerCase().startsWith('das ')) { sel.value='das'; input.value = v.slice(4); }
+}
+
+function addCustomWord() {
+  const art = document.getElementById('newArt').value;
+  const de  = document.getElementById('newDe').value.trim();
+  const it  = document.getElementById('newIt').value.trim();
+  const ex  = document.getElementById('newEx').value.trim();
+  const lvl = document.getElementById('newLvl').value;
+
+  if(!de || !it) { showToast('⚠️ Inserisci almeno la parola tedesca e la traduzione'); return; }
+  if(customWords.some(w => w.de.toLowerCase() === de.toLowerCase())) {
+    showToast('⚠️ Questa parola esiste già nelle tue parole'); return;
+  }
+
+  const artLabel = art ? `${art} → ${art==='der'?'maschile':art==='die'?'femminile':'neutro'}` : '';
+  const displayDe = art ? `${art} ${de}` : de;
+
+  customWords.push({ de: displayDe, it, art: artLabel, lvl, ex: ex || '', custom: true });
+  saveCustomWords(customWords);
+  renderCustomList();
+  updateCustomBadge();
+
+  document.getElementById('newDe').value = '';
+  document.getElementById('newIt').value = '';
+  document.getElementById('newEx').value = '';
+  document.getElementById('newArt').value = '';
+  showToast(`✓ "${displayDe}" aggiunta alle tue parole!`);
+}
+
+function deleteCustomWord(i) {
+  const w = customWords[i];
+  customWords.splice(i, 1);
+  saveCustomWords(customWords);
+  renderCustomList();
+  updateCustomBadge();
+  showToast(`🗑 "${w.de}" rimossa`);
+}
+
+function openCustomModal() {
+  renderCustomList();
+  document.getElementById('customModal').classList.add('open');
+}
+function closeCustomModal() {
+  document.getElementById('customModal').classList.remove('open');
+}
+function handleOverlayClick(e) {
+  if(e.target === document.getElementById('customModal')) closeCustomModal();
+}
+
+function exportCustomWords() {
+  if(!customWords.length) { showToast('⚠️ Nessuna parola da esportare'); return; }
+  const blob = new Blob([JSON.stringify(customWords, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'mie_parole_deutsch.json';
+  a.click();
+  showToast('⬇ File JSON scaricato!');
+}
+
+function importCustomWords(e) {
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const arr = JSON.parse(ev.target.result);
+      if(!Array.isArray(arr)) throw new Error();
+      let added = 0;
+      arr.forEach(w => {
+        if(w.de && w.it && !customWords.some(x => x.de === w.de)) {
+          customWords.push(w); added++;
+        }
+      });
+      saveCustomWords(customWords);
+      renderCustomList();
+      updateCustomBadge();
+      showToast(`✓ ${added} parole importate!`);
+    } catch(err) { showToast('⚠️ File JSON non valido'); }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+updateCustomBadge();
+
+// ─── FLASH CARDS ────────────────────────────────────────
+let fcDeck = [], fcIndex = 0, fcFlipped = false, fcMode = 'de';
+
+const FC_WORDS = [
+  {de:'das Haus', it:'la casa', art:'das → neutro', ex:'Das Haus ist groß. — La casa è grande.'},
+  {de:'der Mann', it:'l\'uomo', art:'der → maschile', ex:'Der Mann arbeitet. — L\'uomo lavora.'},
+  {de:'die Frau', it:'la donna / la moglie', art:'die → femminile', ex:'Die Frau liest. — La donna legge.'},
+  {de:'das Kind', it:'il bambino', art:'das → neutro', ex:'Das Kind spielt. — Il bambino gioca.'},
+  {de:'die Schule', it:'la scuola', art:'die → femminile', ex:'Die Schule beginnt. — La scuola comincia.'},
+  {de:'der Hund', it:'il cane', art:'der → maschile', ex:'Der Hund bellt. — Il cane abbaia.'},
+  {de:'das Buch', it:'il libro', art:'das → neutro', ex:'Das Buch ist interessant. — Il libro è interessante.'},
+  {de:'die Stadt', it:'la città', art:'die → femminile', ex:'Die Stadt ist groß. — La città è grande.'},
+  {de:'der Zug', it:'il treno', art:'der → maschile', ex:'Der Zug kommt. — Il treno arriva.'},
+  {de:'das Geld', it:'il denaro', art:'das → neutro', ex:'Hast du Geld? — Hai soldi?'},
+  {de:'die Zeit', it:'il tempo / l\'ora', art:'die → femminile', ex:'Ich habe keine Zeit. — Non ho tempo.'},
+  {de:'der Freund', it:'l\'amico', art:'der → maschile', ex:'Mein Freund heißt Max. — Il mio amico si chiama Max.'},
+  {de:'das Wasser', it:'l\'acqua', art:'das → neutro', ex:'Ich trinke Wasser. — Bevo acqua.'},
+  {de:'die Straße', it:'la strada', art:'die → femminile', ex:'Die Straße ist lang. — La strada è lunga.'},
+  {de:'der Tisch', it:'il tavolo', art:'der → maschile', ex:'Der Tisch ist rund. — Il tavolo è rotondo.'},
+  {de:'das Fenster', it:'la finestra', art:'das → neutro', ex:'Das Fenster ist offen. — La finestra è aperta.'},
+  {de:'die Tür', it:'la porta', art:'die → femminile', ex:'Die Tür ist zu. — La porta è chiusa.'},
+  {de:'der Stuhl', it:'la sedia', art:'der → maschile', ex:'Der Stuhl ist bequem. — La sedia è comoda.'},
+  {de:'das Auto', it:'l\'automobile', art:'das → neutro', ex:'Das Auto ist neu. — La macchina è nuova.'},
+  {de:'die Küche', it:'la cucina', art:'die → femminile', ex:'Die Küche ist modern. — La cucina è moderna.'},
+  {de:'der Bahnhof', it:'la stazione', art:'der → maschile', ex:'Wo ist der Bahnhof? — Dov\'è la stazione?'},
+  {de:'die Wohnung', it:'l\'appartamento', art:'die → femminile', ex:'Die Wohnung ist klein. — L\'appartamento è piccolo.'},
+  {de:'das Zimmer', it:'la stanza', art:'das → neutro', ex:'Das Zimmer ist hell. — La stanza è luminosa.'},
+  {de:'der Arzt', it:'il medico', art:'der → maschile', ex:'Der Arzt hilft. — Il medico aiuta.'},
+];
+
+function shuffle(arr) {
+  const a = [...arr];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+
+function startFC() {
+  fcMode = document.getElementById('fcMode').value;
+  const deckVal = document.getElementById('fcDeck').value;
+
+  let base;
+  if(deckVal === 'custom') {
+    if(!customWords.length) { showToast('⚠️ Non hai ancora aggiunto parole personali! Clicca "Le mie parole"'); return; }
+    base = customWords;
+  } else if(deckVal === 'mix') {
+    base = [...FC_WORDS, ...customWords];
+  } else {
+    base = FC_WORDS;
+  }
+
+  fcDeck = shuffle(base);
+  fcIndex = 0;
+  showCard();
+}
+
+function shuffleFC() { fcDeck = shuffle(fcDeck.length ? fcDeck : FC_WORDS); fcIndex=0; showCard(); }
+
+function showCard() {
+  if(!fcDeck.length) { startFC(); return; }
+  const card = fcDeck[fcIndex % fcDeck.length];
+  const pct = Math.round((fcIndex / fcDeck.length) * 100);
+
+  document.getElementById('fcFill').style.width = pct+'%';
+  document.getElementById('fcCounter').textContent = `Carta ${(fcIndex%fcDeck.length)+1} di ${fcDeck.length}`;
+
+  const inputMode = fcMode === 'type';
+  document.getElementById('fcInputBox').style.display = inputMode ? 'flex' : 'none';
+  document.getElementById('fcActionsFlip').style.display = inputMode ? 'none' : 'flex';
+  document.getElementById('fcActionsInput').style.display = inputMode ? 'flex' : 'none';
+  document.getElementById('tapHint').style.display = inputMode ? 'none' : 'block';
+  document.getElementById('fcInput').value = '';
+  document.getElementById('fcInput').className = '';
+
+  if(fcMode === 'it') {
+    document.getElementById('fcFront_hint').textContent = 'Italiano';
+    document.getElementById('fcFront_word').textContent = card.it;
+    document.getElementById('fcBack_word').textContent = card.de;
+  } else {
+    document.getElementById('fcFront_hint').textContent = 'Tedesco';
+    document.getElementById('fcFront_word').textContent = card.de;
+    document.getElementById('fcBack_word').textContent = card.it;
+  }
+  document.getElementById('fcBack_article').textContent = card.art;
+  document.getElementById('fcBack_example').textContent = card.ex;
+
+  const c = document.getElementById('mainCard');
+  c.classList.remove('flipped');
+  fcFlipped = false;
+}
+
+function flipCard() {
+  if(fcMode === 'type') return;
+  fcFlipped = !fcFlipped;
+  document.getElementById('mainCard').classList.toggle('flipped', fcFlipped);
+}
+
+function markCard(knew) {
+  fcIndex++;
+  if(fcIndex >= fcDeck.length) {
+    document.getElementById('fcCounter').textContent = '🎉 Mazzo completato!';
+    document.getElementById('fcFill').style.width = '100%';
+    setTimeout(()=>{ fcIndex=0; fcDeck=shuffle(fcDeck); showCard(); }, 1500);
+    return;
+  }
+  showCard();
+}
+
+function skipCard() { markCard(false); }
+
+function checkInput() {
+  const card = fcDeck[fcIndex % fcDeck.length];
+  const inp = document.getElementById('fcInput');
+  const val = inp.value.trim().toLowerCase();
+  const correct = (fcMode === 'type' ? card.it : card.de).toLowerCase();
+  if(val === correct || correct.includes(val) && val.length > 2) {
+    inp.classList.add('correct');
+    setTimeout(()=>{ markCard(true); }, 800);
+  } else {
+    inp.classList.add('wrong');
+    document.getElementById('mainCard').classList.add('flipped');
+    setTimeout(()=>{ inp.classList.remove('wrong'); markCard(false); }, 1800);
+  }
+}
+
+// Init FC
+fcDeck = shuffle(FC_WORDS);
+showCard();
+
+// ─── VOCAB TABLE ─────────────────────────────────────────
+function artClass(a) { return {der:'der',die:'die',das:'das'}[a]||''; }
+function filterVocab() {
+  const q = document.getElementById('vocSearch').value.toLowerCase();
+  const lvl = document.getElementById('vocLevel').value;
+  const cat = document.getElementById('vocCat').value;
+  const filtered = VOCAB.filter(v =>
+    (!q || v.de.toLowerCase().includes(q) || v.it.toLowerCase().includes(q)) &&
+    (!lvl || v.lvl === lvl) &&
+    (!cat || v.cat === cat)
+  );
+  document.getElementById('vocCount').textContent = `${filtered.length} parole`;
+  const tbody = document.getElementById('vocabBody');
+  tbody.innerHTML = filtered.map(v => `
+    <tr>
+      <td><span class="${artClass(v.art)}">${v.art}</span></td>
+      <td><strong>${v.de}</strong></td>
+      <td>${v.it}</td>
+      <td>${v.cat}</td>
+      <td><span class="level-tag">${v.lvl}</span></td>
+      <td style="font-size:12px;color:var(--text-3);font-style:italic">${v.ex}</td>
+    </tr>
+  `).join('');
+}
+filterVocab();
+
+// ─── VERBI ────────────────────────────────────────────────
+function renderVerbs(list) {
+  const tenseNames = {präsens:'Präsens',präteritum:'Präteritum',perfekt:'Perfekt',futur:'Futur I'};
+  document.getElementById('verbList').innerHTML = list.map(v => `
+    <div class="verb-card">
+      <h3>${v.de}</h3>
+      <div class="verb-meaning">${v.it}</div>
+      <span class="verb-type ${v.type}">${v.type==='reg'?'Regolare':v.type==='irr'?'Irregolare':'Modale'}</span>
+      <div class="conj-grid">
+        ${Object.entries(v.forms).map(([t,rows]) => `
+          <div class="conj-tense">
+            <h4>${tenseNames[t]||t}</h4>
+            ${rows.map(([p,f]) => `<div class="conj-row"><span class="pron">${p}</span><span class="form">${f}</span></div>`).join('')}
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+renderVerbs(VERBS);
+
+function filterVerbs() {
+  const q = document.getElementById('verbSearch').value.toLowerCase();
+  const t = document.getElementById('verbType').value;
+  renderVerbs(VERBS.filter(v => (!q || v.de.includes(q) || v.it.includes(q)) && (!t || v.type===t)));
+}
+
+// ─── TEMPI ────────────────────────────────────────────────
+document.getElementById('tenseList').innerHTML = TENSES.map((t,i) => `
+  <li class="tense-item ${i===0?'open':''}">
+    <div class="tense-header" onclick="toggleTense(this)">
+      <h3>${t.name}</h3>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <span class="tense-badge">${t.badge}</span>
+        <span class="chevron">▼</span>
+      </div>
+    </div>
+    <div class="tense-body">
+      <p>${t.desc}</p>
+      <p>${t.formation}</p>
+      <p>${t.extra}</p>
+    </div>
+  </li>
+`).join('');
+
+function toggleTense(header) {
+  const item = header.parentElement;
+  item.classList.toggle('open');
+}
+
+// ─── TRACCIAMENTO ─────────────────────────────────────────
+const TRACK_DATA = {
+  grammatica: {
+    label:'Grammatica', cls:'gram',
+    items:['Articoli determinativi','Articoli indeterminativi','Nominativo','Accusativo',
+           'Dativo','Kein/keine','Aggettivi predicativi','Aggettivi attributivi (nom)',
+           'Plurale sostantivi','Negazione nicht/kein','Ordine parole','Verbi modali',
+           'Inversione soggetto-verbo','Frasi subordinate','Genitivo']
+  },
+  ascolto: {
+    label:'Ascolto', cls:'list',
+    items:['Presentarsi','Al bar','Chiedere indicazioni','Al supermercato',
+           'In famiglia','Al lavoro','Telefonata','Notizie radio A1',
+           'Intervista semplice','Dialogo con accento']
+  },
+  vocaboli: {
+    label:'Vocaboli', cls:'voc',
+    items:['Nomi A1.1 × 50','Verbi comuni × 20','Aggettivi × 30','Numeri 1-100',
+           'Giorni e mesi','Colori','Professioni','Alimenti','Mezzi di trasporto',
+           'Corpo umano','Nomi A1.2 × 50','Aggettivi comparativi']
+  }
+};
+
+const trackState = {};
+document.getElementById('trackGrid').innerHTML = Object.entries(TRACK_DATA).map(([key, sec]) => `
+  <div class="track-section">
+    <h3 class="${sec.cls}">${sec.label}</h3>
+    ${sec.items.map((item, i) => {
+      const id = key+'_'+i;
+      trackState[id] = false;
+      return `
+        <div class="track-item" id="ti_${id}">
+          <div class="track-check" id="tc_${id}" onclick="toggleTrack('${id}')"></div>
+          <span class="track-item-label">${item}</span>
+        </div>`;
+    }).join('')}
+  </div>
+`).join('');
+
+function toggleTrack(id) {
+  trackState[id] = !trackState[id];
+  const check = document.getElementById('tc_'+id);
+  const row = document.getElementById('ti_'+id);
+  check.classList.toggle('checked', trackState[id]);
+  check.textContent = trackState[id] ? '✓' : '';
+  row.classList.toggle('done', trackState[id]);
+}
+
+// ─── SERVICE WORKER (PWA) ─────────────────────────────────
+if('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
